@@ -1,14 +1,26 @@
+# Humanoid Robot
+
+## [Build a robot perception model](perception/README.md)
+
+Train a small model to find objects above a tabletop using simulated depth images. Compare it with a simple threshold and see why a low object can disappear. Runs on a CPU with Python.
+
+[![Depth images, model predictions and errors for two different object heights](perception/comparison.png)](perception/README.md)
+
+[Follow the tutorial](perception/README.md) · [Read the Python code](perception/perception.py) · [View the results](perception/metrics.json)
+
+---
+
 <div align="center">
 <img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
 </div>
 
-# Run and deploy your AI Studio app
+## Run and deploy your AI Studio app
 
 This contains everything you need to run your app locally.
 
 View your app in AI Studio: https://ai.studio/apps/drive/1ZYPO4B1nNyUT5GNGbqdm3EmZFUQBT6mK
 
-## Run Locally
+### Run Locally
 
 **Prerequisites:**  Node.js
 

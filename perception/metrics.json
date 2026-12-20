@@ -1,0 +1,10 @@
+{
+  "standard_mean_iou": {
+    "forest": 0.9809,
+    "threshold": 0.9634
+  },
+  "low_mean_iou": {
+    "forest": 0.3855,
+    "threshold": 0.1455
+  }
+}
