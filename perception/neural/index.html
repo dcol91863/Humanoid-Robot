@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tabletop Depth Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101b26;color:#f5fbfd;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1160px;margin:auto;padding:clamp(16px,4vw,48px)}
+header,.row,label,footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+small,output,b{font:600 13px ui-monospace,monospace;letter-spacing:.04em;color:#82f3ce}
+h1{font-size:clamp(30px,5vw,54px);letter-spacing:-.045em;line-height:1.1;margin:16px 0 10px}
+p,footer{color:#bccee0;margin:8px 0 18px}a{color:#82f3ce}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:18px 0}
+section{background:#1a2c3e;padding:16px;border-radius:13px;min-width:0}
+canvas{display:block;width:100%;image-rendering:pixelated;margin:12px 0;border-radius:5px}
+section p,footer{font-size:14px;margin:0}input[type=range]{width:100%;margin:16px 0 0;accent-color:#70ecc9}
+button,.file{font:inherit;font-size:14px;cursor:pointer;border:1px solid #557286;border-radius:8px;background:#203549;color:white;padding:9px 15px}
+button:hover,.file:hover,.file:focus-within{border-color:#82f3ce}.file{position:relative}.file input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+#status{font-size:14px}footer{border-top:1px solid #355066;padding-top:16px}
+@media(max-width:690px){.grid{grid-template-columns:1fr;gap:10px}section{padding:12px}canvas{max-width:380px;margin:10px auto}}
+</style></head>
+<body><main>
+<header><small>ROBOT PERCEPTION &nbsp; / &nbsp; 01</small><a href="https://github.com/dcol91863/Humanoid-Robot/tree/main/perception/neural" target="_blank" rel="noopener">Training guide ↗</a></header>
+<h1>Tabletop Depth Lab</h1>
+<p>How low can an object get before a robot loses sight of it? Lower the objects or add sensor noise to test a small neural network.</p>
+<div class="row"><b id="source">SIMULATED · 96 × 72</b><div class="row">
+<button id="reset">Reset scene</button><label class="file">Open depth CSV<input aria-label="Open depth CSV" type="file" id="file" accept=".csv"></label>
+<button id="download" disabled>Save mask</button></div></div>
+<div class="grid">
+<section>01 &nbsp; Camera depth<canvas id="depth" width="96" height="72" aria-label="Depth map"></canvas><p>Nearer surfaces appear brighter.</p></section>
+<section>02 &nbsp; Neural prediction<canvas id="mask" width="96" height="72" aria-label="Segmentation mask"></canvas><p id="area"></p></section>
+<section><div class="row"><span id="mode">03 &nbsp; Error map</span><b id="iou"></b></div><canvas id="error" width="96" height="72" aria-label="Errors or score map"></canvas><p id="key"></p></section>
+</div>
+<div class="grid">
+<section><label for="height">Object height <output id="h"></output></label><input id="height" type="range" min="2" max="100" value="12"></section>
+<section><label for="noise">Noise σ <output id="n"></output></label><input id="noise" type="range" min="0" max="12" value="3"></section>
+<section><label for="threshold">Score threshold <output id="t"></output></label><input id="threshold" type="range" min="1" max="99" value="50"></section>
+</div>
+<p role="status" id="status">Loading model…</p>
+<footer><span>Simulation-trained · No hardware validation · No robot commands</span><a href="sample.csv" download>Sample depth CSV ↓</a></footer>
+</main><script src="model.js"></script><script src="lab.js"></script></body></html>

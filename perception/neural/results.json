@@ -1,0 +1,12 @@
+{
+  "standard": {
+    "original_forest": 0.98767,
+    "matched_forest": 0.94543,
+    "neural": 0.9318
+  },
+  "low": {
+    "original_forest": 0.47997,
+    "matched_forest": 0.72289,
+    "neural": 0.73823
+  }
+}

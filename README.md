@@ -1,5 +1,11 @@
 # Humanoid Robot
 
+## [Tabletop Depth Lab](perception/neural/README.md)
+
+[Try the interactive demo on Hugging Face](https://huggingface.co/spaces/dcol9186/tabletop-depth-lab) · [Train the neural network and run it on Jetson](perception/neural/README.md)
+
+Change object height and sensor noise, inspect prediction errors or open a recorded depth frame locally in your browser. Includes an optional RealSense capture path and CPU or CUDA inference. Benchmarks use synthetic data.
+
 ## [Build a robot perception model](perception/README.md)
 
 Train a small model to find objects above a tabletop using simulated depth images. Compare it with a simple threshold and see why a low object can disappear. Runs on a CPU with Python.
